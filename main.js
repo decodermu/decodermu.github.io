@@ -1,288 +1,147 @@
-/* ============================================================
-   main.js — multi-page interactions
-   i18n switching · active nav · reveal · counters · per-page render
-   ============================================================ */
+/* Language, theme, navigation, and the three content lists. No build step. */
 (function () {
-  "use strict";
-
-  const I18N = window.I18N;
-  const STORAGE_KEY = "junximu-lang";
-  const SUPPORTED = ["en", "zh"];
-
-  /* ---------- Language ---------- */
-  function detectLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && SUPPORTED.includes(saved)) return saved;
-    if (location.hash === "#zh") return "zh";
-    return "en";
-  }
-
-  let currentLang = detectLang();
-  let currentProjectSort = "updated";
-
-  function applyLang(lang) {
-    currentLang = lang;
-    const dict = I18N[lang];
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-
-    // text via [data-i18n]
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      const val = dict[key];
-      if (val == null) return;
-      el.innerHTML = val;
-    });
-
-    // language toggle label
-    const label = document.getElementById("langLabel");
-    if (label) label.textContent = dict["nav.lang"];
-
-    // per-page dynamic content
-    const page = document.body.getAttribute("data-page");
-    if (page === "research") renderPubs(dict["_pubs"] || []);
-    if (page === "software") renderProjects(dict["_projects"] || [], dict);
-    if (page === "cooking") renderRecipes(dict["_recipes"] || [], dict);
-
-    localStorage.setItem(STORAGE_KEY, lang);
-  }
-
-  function t(key) { return (I18N[currentLang] || I18N.en)[key] || key; }
-
-  /* ---------- Renderers ---------- */
-  function renderPubs(pubs) {
-    const list = document.getElementById("pubList");
-    if (!list) return;
-    list.innerHTML = pubs.map((p) => `
-      <article class="pub-item reveal visible">
-        <div class="pub-num">${p.n}</div>
-        <div class="pub-body">
-          <div class="pub-authors">${p.authors}</div>
-          <div class="pub-title"><a href="${p.url}" target="_blank" rel="noopener">${p.title}</a></div>
-        </div>
-        <span class="pub-venue">${p.venue}</span>
-      </article>`).join("");
-  }
-
-  function renderProjects(projects, dict) {
-    const grid = document.getElementById("projectGrid");
-    if (!grid) return;
-    if (!projects.length) {
-      grid.innerHTML = `
-        <div class="empty-state reveal visible">
-          <div class="empty-icon">⌨</div>
-          <h3>${dict["sw.proj.empty.t"]}</h3>
-          <p>${dict["sw.proj.empty.d"]}</p>
-        </div>`;
-      return;
-    }
-    const englishTitle = (title) => /^[A-Za-z0-9]/.test(title.trim());
-    const enCollator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
-    const zhCollator = new Intl.Collator("zh-CN-u-co-pinyin", { sensitivity: "base", numeric: true });
-    const compareNames = (a, b) => {
-      const aEnglish = englishTitle(a.title);
-      const bEnglish = englishTitle(b.title);
-      if (aEnglish !== bEnglish) return aEnglish ? -1 : 1;
-      return (aEnglish ? enCollator : zhCollator).compare(a.title, b.title);
-    };
-    const sorted = [...projects].sort((a, b) => {
-      if (currentProjectSort === "name") return compareNames(a, b);
-      return (b.updated || "").localeCompare(a.updated || "") || compareNames(a, b);
-    });
-    const sortSelect = document.getElementById("projectSort");
-    if (sortSelect) sortSelect.value = currentProjectSort;
-    grid.innerHTML = sorted.map((p) => {
-      const link = p.url
-        ? '<a class="card-link" href="' + p.url + '">' + dict["sw.proj.more"] + "</a>"
-        : '<span class="card-soon">' + dict["sw.proj.soon"] + "</span>";
-      const icon = p.logo
-        ? '<div class="proj-icon"><img src="' + p.logo + '" alt="' + p.title + ' logo" width="44" height="44"></div>'
-        : (p.icon ? '<div class="proj-icon">' + p.icon + "</div>" : "");
-      const stack = (p.stack || []).map((s) => '<span class="chip">' + s + "</span>").join("");
-      return (
-        '<article class="project-card reveal visible">' +
-        '<div class="card-top">' + icon + '<span class="tag">' + dict["sw.proj.tag"] + "</span></div>" +
-        "<h3>" + p.title + "</h3>" +
-        '<time class="project-update" datetime="' + p.updated + '">' + dict["sw.proj.updated"] + " " + p.updated + "</time>" +
-        "<p>" + p.desc + "</p>" +
-        '<div class="chips">' + stack + "</div>" +
-        link +
-        "</article>"
-      );
-    }).join("");
-  }
-
-  function renderRecipes(recipes, dict) {
-    const grid = document.getElementById("recipeGrid");
-    if (!grid) return;
-    if (!recipes.length) {
-      grid.innerHTML =
-        '<div class="empty-state reveal visible">' +
-        '<div class="empty-icon">🍳</div>' +
-        "<h3>" + dict["ck.recipe.empty.t"] + "</h3>" +
-        "<p>" + dict["ck.recipe.empty.d"] + "</p>" +
-        "</div>";
-      return;
-    }
-    grid.innerHTML = recipes.map((r) => {
-      const imgStyle = r.img ? ' style="background-image:url(' + r.img + ')"' : "";
-      const emoji = r.img ? "" : '<span class="recipe-emoji">' + (r.emoji || "🍽") + "</span>";
-      const meta =
-        (r.time ? "<span><b>" + r.time + "</b> " + dict["ck.recipe.time"] + "</span>" : "") +
-        (r.serves ? "<span><b>" + r.serves + "</b> " + dict["ck.recipe.serves"] + "</span>" : "");
-      const link = r.url
-        ? '<a class="card-link" href="' + r.url + '">' + dict["ck.recipe.view"] + "</a>"
-        : '<span class="card-soon">' + dict["ck.recipe.soon"] + "</span>";
-      return (
-        '<article class="recipe-card reveal visible">' +
-        '<div class="recipe-img"' + imgStyle + ">" + emoji + "</div>" +
-        '<div class="recipe-body">' +
-        "<h3>" + r.title + "</h3>" +
-        "<p>" + r.desc + "</p>" +
-        '<div class="recipe-meta">' + meta + "</div>" +
-        link +
-        "</div></article>"
-      );
-    }).join("");
-  }
-
-  /* ---------- Language toggle ---------- */
-  const langBtn = document.getElementById("langToggle");
-  if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      applyLang(currentLang === "en" ? "zh" : "en");
-    });
-  }
-
-  const projectSort = document.getElementById("projectSort");
-  if (projectSort) {
-    projectSort.addEventListener("change", () => {
-      currentProjectSort = projectSort.value === "name" ? "name" : "updated";
-      const dict = I18N[currentLang] || I18N.en;
-      renderProjects(dict["_projects"] || [], dict);
-    });
-  }
-
-  /* ---------- Nav: scrolled + active + mobile ---------- */
-  const nav = document.getElementById("nav");
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (nav) {
-    window.addEventListener("scroll", () => {
-      nav.classList.toggle("scrolled", window.scrollY > 20);
-    }, { passive: true });
-  }
-
-  // mark active nav link by current filename
-  const currentFile = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach((a) => {
-    const href = a.getAttribute("href");
-    const isActive =
-      (currentFile === "" || currentFile === "index.html") ? (href === "index.html" || href === "./" || href === "/")
-      : href === currentFile || (currentFile.startsWith("project-") && href === "project.html");
-    if (isActive) a.classList.add("active");
-    a.addEventListener("click", () => {
-      if (menuToggle) menuToggle.classList.remove("open");
-      if (navLinks) navLinks.classList.remove("open");
-    });
-  });
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      menuToggle.classList.toggle("open");
-      navLinks.classList.toggle("open");
-    });
-  }
-
-  /* ---------- Reveal on scroll ---------- */
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          io.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-  /* ---------- Stat counter ---------- */
-  const counters = document.querySelectorAll(".stat-num[data-count]");
-  if (counters.length) {
-    const cIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target;
-          const target = parseInt(el.getAttribute("data-count"), 10);
-          const suffix = el.getAttribute("data-suffix") || "";
-          let cur = 0;
-          const step = Math.max(1, Math.ceil(target / 40));
-          const timer = setInterval(() => {
-            cur += step;
-            if (cur >= target) { cur = target; clearInterval(timer); }
-            el.textContent = cur + suffix;
-          }, 28);
-          cIo.unobserve(el);
-        });
-      },
-      { threshold: 0.5 }
-    );
-    counters.forEach((c) => cIo.observe(c));
-  }
-
-  /* ---------- Footer year ---------- */
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- Theme: auto day/night + manual toggle ----------
-     Priority: manual (localStorage 'junximu-theme') > time-of-day > light.
-     The inline <head> script already applied the initial theme before paint;
-     here we wire the toggle button and re-evaluate the auto rule over time. */
-  const THEME_KEY = "junximu-theme";
+  'use strict';
+  const content = window.I18N;
   const root = document.documentElement;
+  const page = document.body.dataset.page;
+  const menuButton = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('primaryNav');
+  const themeButton = document.getElementById('themeToggle');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const mobileNav = window.matchMedia('(max-width: 780px)');
+  let sort = 'updated';
+  let menuOpen = false;
+  const read = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) { /* Preferences are optional. */ } };
+  const savedLanguage = read('junximu-lang');
+  let lang = location.hash === '#zh' ? 'zh' : location.hash === '#en' ? 'en' : savedLanguage === 'zh' ? 'zh' : 'en';
+  let theme = root.dataset.theme || 'light';
+  let manualTheme = ['light', 'dark'].includes(read('junximu-theme'));
+  const t = key => content[lang][key] || key;
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function isNight() {
-    // 18:00–05:59 = night(dark). Anything readable from Date is fine; on failure -> light.
-    try {
-      const h = new Date().getHours();
-      return h < 6 || h >= 18;
-    } catch (e) {
-      return false;
+  function renderPublications() {
+    const list = document.getElementById('pubList');
+    if (!list) return;
+    list.innerHTML = content[lang]._pubs.map(p => `
+      <article class="pub-item">
+        <div class="pub-num" aria-hidden="true">${p.n}</div>
+        <div class="pub-body"><h3 class="pub-title"><a href="${escape(p.url)}" target="_blank" rel="noopener">${escape(p.title)}</a></h3><div class="pub-authors">${p.authors}</div></div>
+        <span class="pub-venue">${escape(p.venue)}</span>
+      </article>`).join('');
+  }
+
+  function renderProjects() {
+    const grid = document.getElementById('projectGrid');
+    if (!grid) return;
+    const collator = new Intl.Collator(lang === 'zh' ? 'zh-CN-u-co-pinyin' : 'en', { numeric: true, sensitivity: 'base' });
+    const projects = [...content[lang]._projects].sort((a, b) => sort === 'name'
+      ? collator.compare(a.title, b.title)
+      : b.updated.localeCompare(a.updated) || collator.compare(a.title, b.title));
+    grid.innerHTML = projects.map(p => `
+      <article class="project-card">
+        <div class="card-top"><div class="proj-icon"><img src="${escape(p.logo)}" alt="" width="54" height="54"></div><span class="tag">${t('sw.proj.tag')}</span></div>
+        <h2><a href="${escape(p.url)}">${escape(p.title)}</a></h2>
+        <time class="project-update" datetime="${p.updated}">${t('sw.proj.updated')} ${p.updated}</time>
+        <p>${escape(p.desc)}</p>
+        <div class="chips">${p.stack.map(s => `<span class="chip">${escape(s)}</span>`).join('')}</div>
+        <a class="card-link" href="${escape(p.url)}" aria-label="${escape(p.title + ' — ' + t('sw.proj.more'))}">${t('sw.proj.more')}</a>
+      </article>`).join('');
+    document.getElementById('projectSort').value = sort;
+  }
+
+  function renderRecipes() {
+    const grid = document.getElementById('recipeGrid');
+    if (!grid) return;
+    const recipes = content[lang]._recipes;
+    if (!recipes.length) {
+      grid.innerHTML = `<div class="empty-state"><div class="empty-number" aria-hidden="true">KITCHEN NOTES / 00</div><h2>${t('ck.recipe.empty.t')}</h2><p>${t('ck.recipe.empty.d')}</p></div>`;
+      return;
     }
-  }
-  function autoTheme() { return isNight() ? "dark" : "light"; }
-  function effectiveTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "dark" || saved === "light") return saved;
-    return autoTheme();
-  }
-  function applyTheme(theme) {
-    if (theme === "dark") root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
+    grid.innerHTML = recipes.map(r => `
+      <article class="recipe-card">
+        ${r.img ? `<img class="recipe-img" src="${escape(r.img)}" alt="${escape(r.title)}" loading="lazy" width="600" height="400">` : ''}
+        <h2>${escape(r.title)}</h2><p>${escape(r.desc)}</p>
+        <div class="recipe-meta">${r.time ? `<span>${r.time} ${t('ck.recipe.time')}</span>` : ''}${r.serves ? `<span>${t('ck.recipe.serves')} ${r.serves}</span>` : ''}</div>
+        ${r.url ? `<a class="card-link" href="${escape(r.url)}">${t('ck.recipe.view')}</a>` : `<span>${t('ck.recipe.soon')}</span>`}
+      </article>`).join('');
   }
 
-  // reflect whatever the inline script set (or correct it)
-  applyTheme(effectiveTheme());
+  function updateControlLabels() {
+    const themeLabel = t(theme === 'dark' ? 'nav.theme.light' : 'nav.theme.dark');
+    themeButton.setAttribute('aria-label', themeLabel);
+    themeButton.title = themeLabel;
+    menuButton.setAttribute('aria-label', t(menuOpen ? 'nav.menu.close' : 'nav.menu.open'));
+    navLinks.setAttribute('aria-label', t('nav.label'));
+    document.getElementById('langToggle').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
+  }
 
-  const themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const cur = effectiveTheme();
-      const next = cur === "dark" ? "light" : "dark";
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
+  function applyLanguage(next) {
+    lang = next;
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const value = content[lang][el.dataset.i18n];
+      if (value != null) el.innerHTML = value;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.getElementById('langLabel').textContent = t('nav.lang');
+    const titleKey = { about: 'nav.about', experience: 'nav.experience', research: 'nav.research', software: 'nav.software', cooking: 'nav.cooking' }[page];
+    document.title = (page === 'project-markflow' ? 'MarkFlow' : page === 'project-emelia' ? 'Emelia' : t(titleKey)) + ' — ' + (lang === 'zh' ? '穆俊羲' : 'Junxi Mu');
+    renderPublications(); renderProjects(); renderRecipes();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateControlLabels();
+    save('junximu-lang', lang);
   }
 
-  // re-check the auto rule every few minutes (covers sitting on the page across dusk/dawn)
-  setInterval(() => {
-    if (localStorage.getItem(THEME_KEY)) return; // user picked manually -> respect it
-    applyTheme(autoTheme());
-  }, 5 * 60 * 1000);
+  function setMenu(open, returnFocus = false) {
+    menuOpen = open;
+    menuButton.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    navLinks.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    document.getElementById('main').inert = open;
+    document.querySelector('.footer').inert = open;
+    updateControlLabels();
+    if (returnFocus) menuButton.focus();
+  }
 
-  /* ---------- init ---------- */
-  applyLang(currentLang);
+  const currentFile = location.pathname.split('/').pop() || 'index.html';
+  navLinks.querySelectorAll('a').forEach(a => {
+    const active = a.getAttribute('href') === currentFile || (currentFile.startsWith('project-') && a.getAttribute('href') === 'project.html');
+    if (active) { a.classList.add('active'); a.setAttribute('aria-current', currentFile.startsWith('project-') ? 'location' : 'page'); }
+    a.addEventListener('click', () => setMenu(false));
+  });
+  menuButton.addEventListener('click', () => setMenu(!menuOpen));
+  document.addEventListener('click', e => { if (menuOpen && !document.getElementById('nav').contains(e.target)) setMenu(false, true); });
+  document.addEventListener('keydown', e => {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); setMenu(false, true); }
+    if (e.key === 'Tab') {
+      const controls = [...document.getElementById('nav').querySelectorAll('a,button')].filter(el => el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  mobileNav.addEventListener('change', () => setMenu(false));
+  document.getElementById('langToggle').addEventListener('click', () => {
+    const next = lang === 'en' ? 'zh' : 'en';
+    if (location.hash === '#zh' || location.hash === '#en') history.replaceState(null, '', location.pathname + location.search + '#' + next);
+    applyLanguage(next);
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#zh' || location.hash === '#en') applyLanguage(location.hash.slice(1));
+  });
+  document.getElementById('projectSort')?.addEventListener('change', e => { sort = e.target.value === 'name' ? 'name' : 'updated'; renderProjects(); });
+  themeButton.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    manualTheme = true;
+    root.dataset.theme = theme;
+    save('junximu-theme', theme);
+    updateControlLabels();
+  });
+  systemTheme.addEventListener('change', e => {
+    if (!manualTheme) { theme = e.matches ? 'dark' : 'light'; root.dataset.theme = theme; updateControlLabels(); }
+  });
+  applyLanguage(lang);
 })();

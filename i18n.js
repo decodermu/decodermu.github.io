@@ -1,57 +1,39 @@
-/* ============================================================
-   i18n — English / Chinese  (multi-page site)
-   Default: English. Stored in localStorage.
-   ============================================================ */
-
-const I18N = {
-  en: {
-    /* ---- nav ---- */
+// Shared English and Chinese content. Publication and project records live below.
+window.I18N = {
+  "en": {
     "nav.about": "About",
     "nav.experience": "Experience",
     "nav.research": "Research",
     "nav.software": "Projects",
     "nav.cooking": "Cooking",
     "nav.lang": "中文",
-
-    /* ---- about / portal page ---- */
-    "about.tag": "Computational biologist · Protein designer · Curious cook",
+    "about.tag": "Computational biology · Beijing",
     "about.name": "Junxi Mu",
     "about.namecn": "穆俊羲",
-    "about.hello": "Hi, I'm Junxi —",
-    "about.intro": "Ph.D. candidate at Peking University working on intrinsically disordered proteins and AI-driven protein design. Outside the lab I build small software tools and develop new recipes. This site is a corner for all of it.",
-    "about.loc": "Based in",
-    "about.locv": "Beijing, China",
-    "about.role": "Now",
-    "about.rolev": "Ph.D. candidate @ Peking University",
+    "about.intro": "I'm a Ph.D. candidate at Peking University. I study intrinsically disordered proteins: how they behave, interact, and form condensates.",
     "about.email": "Email",
     "about.emailv": "junximu@stu.pku.edu.cn",
     "about.scholar": "Google Scholar",
-    "about.scholarv": "300+ citations · h-index 9",
-    "about.explore": "Explore the site",
     "about.portal.exp.t": "Experience",
-    "portal.exp.d": "Education, research timeline & technical skills.",
+    "portal.exp.d": "From Shanghai Jiao Tong University to Peking University, and the work along the way.",
     "about.portal.res.t": "Research",
     "portal.res.d": "Computational biology, publications & citations.",
     "about.portal.sw.t": "Projects",
-    "portal.sw.d": "Software and research tools I've built.",
+    "portal.sw.d": "MarkFlow, Emelia, and tools I use in my own work.",
     "about.portal.ck.t": "Cooking",
-    "portal.ck.d": "Original recipes I've developed and tested.",
-
-    /* ---- page heroes ---- */
-    "page.exp.kicker": "Career",
+    "portal.ck.d": "Another place to experiment. Kitchen notes, still being written.",
+    "page.exp.kicker": "Background",
     "page.exp.title": "Experience",
-    "page.exp.desc": "Where I've studied, what I've worked on, and the tools I use.",
-    "page.res.kicker": "Academic",
+    "page.exp.desc": "The places, people, and questions that have shaped my work.",
+    "page.res.kicker": "Computational biology",
     "page.res.title": "Research",
-    "page.res.desc": "Computational structural biology, protein design & publications.",
-    "page.sw.kicker": "Building",
+    "page.res.desc": "I use molecular simulations and machine learning to study proteins, especially those without a fixed structure.",
+    "page.sw.kicker": "Software",
     "page.sw.title": "Projects",
-    "page.sw.desc": "Software and research tools built for practical use.",
-    "page.ck.kicker": "Kitchen",
+    "page.sw.desc": "Tools I made for writing and research, and use in my own work.",
+    "page.ck.kicker": "Away from the desk",
     "page.ck.title": "Cooking",
-    "page.ck.desc": "Original recipes developed and tested in my own kitchen.",
-
-    /* ---- experience page ---- */
+    "page.ck.desc": "I also like to cook. This page is set aside for recipes and notes from my kitchen.",
     "exp.edu.title": "Education",
     "exp.edu1.deg": "Ph.D. in Computational Biology",
     "exp.edu1.school": "Peking University — Academy for Advanced Interdisciplinary Studies, CLS",
@@ -61,7 +43,6 @@ const I18N = {
     "exp.edu2.school": "Shanghai Jiao Tong University — School of Life Sciences & Biotechnology",
     "exp.edu2.date": "2018.9 – 2022.6",
     "exp.edu2.detail": "Research on molecular force fields and AI protein sequence design (Chen lab).",
-
     "exp.timeline.title": "Research Timeline",
     "exp.t5.t": "ByteDance — Seed Protenix Team",
     "exp.t5.s": "AI Protein–Ligand Conformational Ensemble Prediction",
@@ -75,7 +56,6 @@ const I18N = {
     "exp.t1.t": "Shanghai Jiao Tong University — Xu & Gong Lab",
     "exp.t1.s": "Allosteric Regulation of SIK1 Kinase",
     "exp.t1.d": "Analyzed the allosteric pathway of Arabidopsis SIK1 kinase and validated key residues through wet-lab experiments. Published as first author in CSBJ.",
-
     "exp.skills.title": "Technical Skills",
     "exp.skills.s1.t": "Molecular Modeling",
     "exp.skills.s2.t": "Molecular Docking",
@@ -83,12 +63,6 @@ const I18N = {
     "exp.skills.s4.t": "Deep Learning",
     "exp.skills.s5.t": "Drug Discovery",
     "exp.skills.s6.t": "Other",
-
-    /* ---- research page ---- */
-    "res.stats.cites": "Citations",
-    "res.stats.h": "h-index",
-    "res.stats.pubs": "First-author Papers",
-    "res.stats.phd": "Expected Ph.D.",
     "res.interests.title": "Research Interests",
     "res.r1.t": "Intrinsically Disordered Proteins",
     "res.r1.d": "Modeling and parameterizing coarse-grained models of IDPs to simulate phase-separation condensates, and computationally designing IDPs with specified functions and physicochemical properties.",
@@ -100,12 +74,9 @@ const I18N = {
     "res.r4.d": "Running large-scale molecular dynamics (Amber, GROMACS, OpenMM) with enhanced-sampling methods (US, GaMD, REMD, REST2) for allosteric-pathway and conformational analysis.",
     "res.pubs.title": "Selected Publications",
     "res.pubs.all": "Google Scholar →",
-
-    /* ---- software page ---- */
-    "sw.intro": "A collection of software and research tools I build, refine, and use in my own work.",
-    "sw.proj.tag": "vibe-coded",
-    "sw.proj.more": "View →",
-    "sw.proj.soon": "Coming soon",
+    "sw.proj.tag": "Personal project",
+    "sw.proj.more": "About & downloads →",
+    "sw.proj.soon": "Not yet available",
     "sw.proj.updated": "Updated",
     "sw.sort.label": "Sort by",
     "sw.sort.updated": "Last updated",
@@ -122,156 +93,171 @@ const I18N = {
     "proj.emelia.mac": "macOS · Apple Silicon · v1.0.5",
     "proj.emelia.win": "Windows · x64 · v1.0.5",
     "proj.emelia.note": "For academic use only; no commercial applications.",
-    "proj.markflow.tagline": "A compact, local-first Markdown editor.",
-    "proj.markflow.desc": "MarkFlow is a focused Markdown editor for writing and reading local documents. It includes source and rich editing modes, live preview, KaTeX formulas, tables, code blocks, light and dark themes, bilingual interface support, and optional AI-assisted document translation.",
-    "proj.markflow.mac": "macOS · Apple Silicon · v0.1.2",
-    "proj.markflow.note": "Documents can be written locally without an API key; translation is optional.",
-
-    /* ---- cooking page ---- */
-    "ck.intro": "A growing collection of original recipes I've developed and tested at home. Most are weeknight-friendly and built around technique rather than precise measurement.",
+    "proj.markflow.tagline": "A Markdown workspace for everyday writing.",
+    "proj.markflow.desc": "MarkFlow is a local Markdown editor for macOS. Switch between document editing, source code, and reading; work with equations, tables, code, and diagrams in the same document. Version 2 adds multiple documents, an outline, focus mode, and PDF and HTML exports.",
+    "proj.markflow.mac": "macOS · Apple Silicon · v2.0.0",
+    "proj.markflow.note": "Writing and reading work offline. Translation is optional and sends text to the provider you configure using your own API key.",
     "ck.recipe.time": "min",
     "ck.recipe.serves": "serves",
     "ck.recipe.view": "View recipe →",
     "ck.recipe.soon": "Coming soon",
-    "ck.recipe.empty.t": "First recipes coming soon",
-    "ck.recipe.empty.d": "I'm photographing and writing up my go-to recipes. The first batch will land here soon.",
-
-    /* ---- footer ---- */
-    "footer.line": "© <span id=\"year\"></span> Junxi Mu · Built with care",
+    "ck.recipe.empty.t": "The cooking comes first. The notes take longer.",
+    "ck.recipe.empty.d": "There aren't any recipes here yet. When I've written down the quantities and steps, I'll add them here.",
+    "footer.line": "© <span id=\"year\"></span> Junxi Mu",
     "footer.top": "Back to top ↑",
-
-    /* ---- publications data ---- */
     "_pubs": [
       {
-        n: "01",
-        authors: "<span class=\"me\">Mu J</span>, Li Z, Zhang B, et al.",
-        title: "Graphormer supervised de novo protein design method and function validation",
-        venue: "BIB · 2024",
-        url: "https://doi.org/10.1093/bib/bbae135"
+        "n": "01",
+        "authors": "<span class=\"me\">Mu J</span>, Lai L.",
+        "title": "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
+        "venue": "JCTC · 2026",
+        "url": "https://doi.org/10.1021/acs.jctc.6c00469"
       },
       {
-        n: "02",
-        authors: "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
-        title: "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
-        venue: "JCTC · 2023",
-        url: "https://doi.org/10.1021/acs.jctc.3c00498"
+        "n": "02",
+        "authors": "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, et al.",
+        "title": "Protein IDR linkers regulate overall protein conformation and phase separation",
+        "venue": "CRPS · 2025",
+        "url": "https://doi.org/10.1016/j.xcrp.2025.102964"
       },
       {
-        n: "03",
-        authors: "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, et al.",
-        title: "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
-        venue: "CSBJ · 2022",
-        url: "https://doi.org/10.1016/j.csbj.2021.12.005"
+        "n": "03",
+        "authors": "<span class=\"me\">Mu J</span>, Li Z, Zhang B, et al.",
+        "title": "Graphormer supervised de novo protein design method and function validation",
+        "venue": "BIB · 2024",
+        "url": "https://doi.org/10.1093/bib/bbae135"
       },
       {
-        n: "04",
-        authors: "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
-        title: "Balanced solvent model for intrinsically disordered and ordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.1c00929"
+        "n": "04",
+        "authors": "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
+        "title": "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
+        "venue": "JCTC · 2023",
+        "url": "https://doi.org/10.1021/acs.jctc.3c00498"
       },
       {
-        n: "05",
-        authors: "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, et al.",
-        title: "Base-specific RNA force field improving the dynamics conformation of nucleotide",
-        venue: "IJBM · 2022",
-        url: "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
+        "n": "05",
+        "authors": "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, et al.",
+        "title": "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
+        "venue": "CSBJ · 2022",
+        "url": "https://doi.org/10.1016/j.csbj.2021.12.005"
       },
       {
-        n: "06",
-        authors: "<span class=\"me\">Mu J</span>, Liu H, Zhang J, et al.",
-        title: "Recent force field strategies for intrinsically disordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.0c01198"
+        "n": "06",
+        "authors": "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, et al.",
+        "title": "Base-specific RNA force field improving the dynamics conformation of nucleotide",
+        "venue": "IJBM · 2022",
+        "url": "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
       },
       {
-        n: "07",
-        authors: "<span class=\"me\">Mu J</span>, Lai L.",
-        title: "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
-        venue: "JCTC · 2026",
-        url: "https://doi.org/10.1021/acs.jctc.6c00469"
+        "n": "07",
+        "authors": "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
+        "title": "Balanced solvent model for intrinsically disordered and ordered proteins",
+        "venue": "JCIM · 2021",
+        "url": "https://doi.org/10.1021/acs.jcim.1c00929"
       },
       {
-        n: "08",
-        authors: "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, et al.",
-        title: "Protein IDR linkers regulate overall protein conformation and phase separation",
-        venue: "CRPS · 2025",
-        url: "https://doi.org/10.1016/j.xcrp.2025.102964"
+        "n": "08",
+        "authors": "<span class=\"me\">Mu J</span>, Liu H, Zhang J, et al.",
+        "title": "Recent force field strategies for intrinsically disordered proteins",
+        "venue": "JCIM · 2021",
+        "url": "https://doi.org/10.1021/acs.jcim.0c01198"
       }
     ],
-
-    /* ---- software projects data ---- */
     "_projects": [
       {
-        title: "MarkFlow",
-        desc: "A compact Markdown editor built with vibe coding for my own writing workflow — a calmer alternative to expensive, overbuilt commercial tools.",
-        logo: "assets/projects/markflow-logo.png",
-        stack: ["Electron", "Markdown", "KaTeX", "macOS arm64"],
-        updated: "2026-06-24",
-        url: "project-markflow.html"
+        "title": "MarkFlow",
+        "desc": "A local Markdown editor I made for my own writing. Multiple documents, equations, tables, diagrams, and PDF and HTML exports.",
+        "logo": "assets/projects/markflow-logo.png",
+        "stack": [
+          "Markdown",
+          "macOS · Apple Silicon",
+          "v2.0.0"
+        ],
+        "updated": "2026-10-10",
+        "url": "project-markflow.html"
       },
       {
-        title: "Emelia",
-        desc: "A protein sequence LLPS interaction analysis platform with PTM scoring, two-sequence analysis, and IDP sequence design.",
-        logo: "assets/projects/emelia-logo.png",
-        stack: ["Protein LLPS", "PTM", "IDP Design", "macOS & Windows"],
-        updated: "2026-07-02",
-        url: "project-emelia.html"
+        "title": "Emelia",
+        "desc": "A protein sequence LLPS interaction analysis platform with PTM scoring, two-sequence analysis, and IDP sequence design.",
+        "logo": "assets/projects/emelia-logo.png",
+        "stack": [
+          "Protein LLPS",
+          "PTM",
+          "IDP Design",
+          "macOS & Windows"
+        ],
+        "updated": "2026-07-02",
+        "url": "project-emelia.html"
       }
     ],
-
-    /* ---- cooking recipes data ---- */
-    "_recipes": []
+    "_recipes": [],
+    "nav.skip": "Skip to content",
+    "nav.menu.open": "Open menu",
+    "nav.menu.close": "Close menu",
+    "nav.label": "Main navigation",
+    "nav.theme.dark": "Switch to dark theme",
+    "nav.theme.light": "Switch to light theme",
+    "about.aside": "Outside research, I make software for my own work and spend time in the kitchen. This is where I keep a bit of each.",
+    "about.profile": "Research profile",
+    "about.now": "AT PRESENT",
+    "about.note.title": "Learning from<br>disordered proteins.",
+    "about.note.desc": "Molecular simulation, phase separation, and protein design.",
+    "about.affiliation": "Affiliation",
+    "about.university": "Peking University",
+    "about.advisor": "Advisor",
+    "about.advisor.name": "Prof. Luhua Lai",
+    "about.cv": "A little more about me →",
+    "home.software": "From my workbench",
+    "home.projects": "All projects →",
+    "home.release": "Updated · October 2026",
+    "home.markflow": "I wanted a Markdown editor that worked the way I write. MarkFlow keeps documents local, with room for equations, tables, and the occasional diagram.",
+    "home.download": "Download for Mac ↓",
+    "home.release.notes": "What's in version 2 →",
+    "home.research": "From my research",
+    "home.publications": "All publications →",
+    "home.more": "More from Junxi",
+    "proj.markflow.install": "Open the disk image and drag MarkFlow into Applications. This build is ad-hoc signed and has not been notarized by Apple; macOS may ask you to allow it in Privacy & Security.",
+    "proj.markflow.changes": "New in version 2",
+    "proj.markflow.change1": "Multiple documents, an outline, command search, and focus mode.",
+    "proj.markflow.change2": "Document and source editing, editable equations, resizable tables, and Mermaid diagrams.",
+    "proj.markflow.change3": "PDF and self-contained HTML exports; optional auto-save and file conflict checks.",
+    "proj.markflow.change4": "Light, dark, system, and paper themes; a Chinese and English interface.",
+    "proj.checksum": "Verify download · SHA-256"
   },
-
-  zh: {
-    /* ---- nav ---- */
+  "zh": {
     "nav.about": "关于",
     "nav.experience": "经历",
     "nav.research": "研究",
     "nav.software": "项目",
     "nav.cooking": "下厨",
     "nav.lang": "EN",
-
-    /* ---- about / portal page ---- */
-    "about.tag": "计算生物学者 · 蛋白质设计者 · 喜欢下厨的人",
-    "about.name": "Junxi Mu",
-    "about.namecn": "穆俊羲",
-    "about.hello": "你好，我是俊羲——",
-    "about.intro": "北京大学博士在读，研究方向为天然无规蛋白与 AI 蛋白质设计。实验室之外，我也会写些小软件、研发新菜谱。这个网站就是用来收纳这些内容的地方。",
-    "about.loc": "所在地",
-    "about.locv": "中国 · 北京",
-    "about.role": "现在",
-    "about.rolev": "北京大学博士在读",
+    "about.tag": "计算生物学 · 北京",
+    "about.name": "穆俊羲",
+    "about.namecn": "Junxi Mu",
+    "about.intro": "我在北京大学读博，研究天然无规蛋白。我关心这些没有固定结构的蛋白质如何运动、相互作用，以及形成凝聚体。",
     "about.email": "邮箱",
     "about.emailv": "junximu@stu.pku.edu.cn",
     "about.scholar": "Google Scholar",
-    "about.scholarv": "300+ 引用 · h指数 9",
-    "about.explore": "逛逛这个站",
     "about.portal.exp.t": "经历",
-    "portal.exp.d": "教育背景、研究时间线与技术技能。",
+    "portal.exp.d": "从上海交通大学到北京大学，以及这一路做过的研究。",
     "about.portal.res.t": "研究",
     "portal.res.d": "计算生物学、论文与引用。",
     "about.portal.sw.t": "项目",
-    "portal.sw.d": "我开发的软件与科研工具。",
+    "portal.sw.d": "MarkFlow、Emelia，以及日常工作中用到的小工具。",
     "about.portal.ck.t": "下厨",
-    "portal.ck.d": "我研发并实测过的原创菜谱。",
-
-    /* ---- page heroes ---- */
-    "page.exp.kicker": "履历",
+    "portal.ck.d": "厨房里的另一种实验。菜谱和笔记还在整理中。",
+    "page.exp.kicker": "求学与研究",
     "page.exp.title": "经历",
-    "page.exp.desc": "在哪里求学、做过什么、用什么工具。",
-    "page.res.kicker": "学术",
+    "page.exp.desc": "求学的地方、参与的课题，以及用过的工具。",
+    "page.res.kicker": "计算生物学",
     "page.res.title": "研究",
-    "page.res.desc": "计算结构生物学、蛋白质设计与发表论文。",
-    "page.sw.kicker": "创造",
+    "page.res.desc": "用分子模拟和机器学习研究蛋白质，尤其是那些没有固定结构的蛋白质。",
+    "page.sw.kicker": "自己做的工具",
     "page.sw.title": "项目",
-    "page.sw.desc": "为实际需求开发的软件与科研工具。",
-    "page.ck.kicker": "厨房",
+    "page.sw.desc": "为写作和研究中的具体需要做的工具，我自己也在用。",
+    "page.ck.kicker": "离开书桌以后",
     "page.ck.title": "下厨",
-    "page.ck.desc": "我在自家厨房研发并实测过的原创菜谱。",
-
-    /* ---- experience page ---- */
+    "page.ck.desc": "我也喜欢下厨。这里留给做过的菜和厨房里的笔记。",
     "exp.edu.title": "教育背景",
     "exp.edu1.deg": "计算生物学博士",
     "exp.edu1.school": "北京大学 · 前沿交叉学科研究院 / 生命科学联合中心",
@@ -281,7 +267,6 @@ const I18N = {
     "exp.edu2.school": "上海交通大学 · 生命科学技术学院",
     "exp.edu2.date": "2018.9 – 2022.6",
     "exp.edu2.detail": "研究方向：分子力场与 AI 蛋白质序列设计（陈海峰课题组）。",
-
     "exp.timeline.title": "研究时间线",
     "exp.t5.t": "字节跳动 — Seed Protenix 团队",
     "exp.t5.s": "基于 AI 的蛋白–小分子构象系综预测",
@@ -295,7 +280,6 @@ const I18N = {
     "exp.t1.t": "上海交通大学 — 徐沁、龚清秋课题组",
     "exp.t1.s": "SIK1 激酶的变构调控机制",
     "exp.t1.d": "分析拟南芥 SIK1 激酶的变构路径，并通过湿实验验证关键残基的作用。以第一作者发表于 CSBJ。",
-
     "exp.skills.title": "技术技能",
     "exp.skills.s1.t": "分子建模",
     "exp.skills.s2.t": "分子对接",
@@ -303,12 +287,6 @@ const I18N = {
     "exp.skills.s4.t": "深度学习",
     "exp.skills.s5.t": "药物发现",
     "exp.skills.s6.t": "其他",
-
-    /* ---- research page ---- */
-    "res.stats.cites": "谷歌学术引用",
-    "res.stats.h": "h指数",
-    "res.stats.pubs": "第一作者论文",
-    "res.stats.phd": "预计博士毕业",
     "res.interests.title": "研究方向",
     "res.r1.t": "天然无规蛋白",
     "res.r1.d": "对天然无规蛋白的粗粒化模型进行精准建模与参数化，用以模拟大量蛋白形成的凝聚相体系；并通过计算机辅助设计具有指定功能和物化性质的天然无规蛋白。",
@@ -320,12 +298,9 @@ const I18N = {
     "res.r4.d": "使用 Amber、GROMACS、OpenMM 进行大规模分子动力学模拟，结合增强采样方法（US、GaMD、REMD、REST2）分析变构路径与构象变化。",
     "res.pubs.title": "代表性论文",
     "res.pubs.all": "Google Scholar →",
-
-    /* ---- software page ---- */
-    "sw.intro": "这里收录了我开发、持续打磨并用于日常工作的软件与科研工具。",
-    "sw.proj.tag": "vibe-coded",
-    "sw.proj.more": "查看 →",
-    "sw.proj.soon": "敬请期待",
+    "sw.proj.tag": "个人项目",
+    "sw.proj.more": "介绍与下载 →",
+    "sw.proj.soon": "暂未发布",
     "sw.proj.updated": "更新于",
     "sw.sort.label": "排序",
     "sw.sort.updated": "最近更新",
@@ -342,108 +317,135 @@ const I18N = {
     "proj.emelia.mac": "macOS · Apple 芯片 · v1.0.5",
     "proj.emelia.win": "Windows · x64 · v1.0.5",
     "proj.emelia.note": "仅限学术用途，不得用于商业应用。",
-    "proj.markflow.tagline": "一款轻巧、本地优先的 Markdown 编辑器。",
-    "proj.markflow.desc": "MarkFlow 是一款专注于本地文档写作与阅读的 Markdown 编辑器，支持源码与富文本编辑、实时预览、KaTeX 公式、表格、代码块、明暗主题、中英文界面，以及可选的 AI 文档翻译。",
-    "proj.markflow.mac": "macOS · Apple 芯片 · v0.1.2",
-    "proj.markflow.note": "无需 API key 即可在本地写作文档；翻译功能为可选项。",
-
-    /* ---- cooking page ---- */
-    "ck.intro": "我研发并在家实测过的原创菜谱合集，持续更新中。大多适合工作日晚上做，重在技法而非精确到克的配料。",
+    "proj.markflow.tagline": "一个用来日常写作的 Markdown 编辑器。",
+    "proj.markflow.desc": "MarkFlow 是一个 macOS 本地 Markdown 编辑器，可以切换成品编辑、源码和阅读视图，在同一份文档里处理公式、表格、代码和图示。第 2 版增加了多文档、大纲、专注模式，以及 PDF 和 HTML 导出。",
+    "proj.markflow.mac": "macOS · Apple Silicon · v2.0.0",
+    "proj.markflow.note": "写作和阅读不需要联网。翻译是可选功能，需要自备 API 密钥，并会将文本发送给你配置的服务商。",
     "ck.recipe.time": "分钟",
     "ck.recipe.serves": "人份",
     "ck.recipe.view": "查看菜谱 →",
     "ck.recipe.soon": "敬请期待",
-    "ck.recipe.empty.t": "第一批菜谱即将上线",
-    "ck.recipe.empty.d": "我正在拍摄并撰写常用菜谱，第一批很快就会发布在这里。",
-
-    /* ---- footer ---- */
-    "footer.line": "© <span id=\"year\"></span> 穆俊羲 · Built with care",
+    "ck.recipe.empty.t": "菜做了不少，笔记还没跟上。",
+    "ck.recipe.empty.d": "这里暂时还没有菜谱。等我把用量和步骤记清楚，再慢慢放上来。",
+    "footer.line": "© <span id=\"year\"></span> 穆俊羲",
     "footer.top": "回到顶部 ↑",
-
-    /* ---- publications data ---- */
     "_pubs": [
       {
-        n: "01",
-        authors: "<span class=\"me\">Mu J</span>, Li Z, Zhang B, 等.",
-        title: "Graphormer supervised de novo protein design method and function validation",
-        venue: "BIB · 2024",
-        url: "https://doi.org/10.1093/bib/bbae135"
+        "n": "01",
+        "authors": "<span class=\"me\">Mu J</span>, Lai L.",
+        "title": "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
+        "venue": "JCTC · 2026",
+        "url": "https://doi.org/10.1021/acs.jctc.6c00469"
       },
       {
-        n: "02",
-        authors: "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
-        title: "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
-        venue: "JCTC · 2023",
-        url: "https://doi.org/10.1021/acs.jctc.3c00498"
+        "n": "02",
+        "authors": "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, 等.",
+        "title": "Protein IDR linkers regulate overall protein conformation and phase separation",
+        "venue": "CRPS · 2025",
+        "url": "https://doi.org/10.1016/j.xcrp.2025.102964"
       },
       {
-        n: "03",
-        authors: "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, 等.",
-        title: "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
-        venue: "CSBJ · 2022",
-        url: "https://doi.org/10.1016/j.csbj.2021.12.005"
+        "n": "03",
+        "authors": "<span class=\"me\">Mu J</span>, Li Z, Zhang B, 等.",
+        "title": "Graphormer supervised de novo protein design method and function validation",
+        "venue": "BIB · 2024",
+        "url": "https://doi.org/10.1093/bib/bbae135"
       },
       {
-        n: "04",
-        authors: "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
-        title: "Balanced solvent model for intrinsically disordered and ordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.1c00929"
+        "n": "04",
+        "authors": "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
+        "title": "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
+        "venue": "JCTC · 2023",
+        "url": "https://doi.org/10.1021/acs.jctc.3c00498"
       },
       {
-        n: "05",
-        authors: "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, 等.",
-        title: "Base-specific RNA force field improving the dynamics conformation of nucleotide",
-        venue: "IJBM · 2022",
-        url: "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
+        "n": "05",
+        "authors": "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, 等.",
+        "title": "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
+        "venue": "CSBJ · 2022",
+        "url": "https://doi.org/10.1016/j.csbj.2021.12.005"
       },
       {
-        n: "06",
-        authors: "<span class=\"me\">Mu J</span>, Liu H, Zhang J, 等.",
-        title: "Recent force field strategies for intrinsically disordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.0c01198"
+        "n": "06",
+        "authors": "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, 等.",
+        "title": "Base-specific RNA force field improving the dynamics conformation of nucleotide",
+        "venue": "IJBM · 2022",
+        "url": "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
       },
       {
-        n: "07",
-        authors: "<span class=\"me\">Mu J</span>, Lai L.",
-        title: "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
-        venue: "JCTC · 2026",
-        url: "https://doi.org/10.1021/acs.jctc.6c00469"
+        "n": "07",
+        "authors": "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
+        "title": "Balanced solvent model for intrinsically disordered and ordered proteins",
+        "venue": "JCIM · 2021",
+        "url": "https://doi.org/10.1021/acs.jcim.1c00929"
       },
       {
-        n: "08",
-        authors: "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, 等.",
-        title: "Protein IDR linkers regulate overall protein conformation and phase separation",
-        venue: "CRPS · 2025",
-        url: "https://doi.org/10.1016/j.xcrp.2025.102964"
+        "n": "08",
+        "authors": "<span class=\"me\">Mu J</span>, Liu H, Zhang J, 等.",
+        "title": "Recent force field strategies for intrinsically disordered proteins",
+        "venue": "JCIM · 2021",
+        "url": "https://doi.org/10.1021/acs.jcim.0c01198"
       }
     ],
-
-    /* ---- software projects data ---- */
     "_projects": [
       {
-        title: "MarkFlow",
-        desc: "一个用 vibe coding 做出来的 Markdown 编辑器，主要服务自己的写作流程，用来替代一些收费昂贵、体验不佳的商业软件。",
-        logo: "assets/projects/markflow-logo.png",
-        stack: ["Electron", "Markdown", "KaTeX", "macOS arm64"],
-        updated: "2026-06-24",
-        url: "project-markflow.html"
+        "title": "MarkFlow",
+        "desc": "为自己的写作习惯做的本地 Markdown 编辑器。支持多文档、公式、表格、图示，以及 PDF 和 HTML 导出。",
+        "logo": "assets/projects/markflow-logo.png",
+        "stack": [
+          "Markdown",
+          "macOS · Apple Silicon",
+          "v2.0.0"
+        ],
+        "updated": "2026-10-10",
+        "url": "project-markflow.html"
       },
       {
-        title: "Emelia",
-        desc: "一个蛋白质序列 LLPS 相互作用分析平台，支持 PTM 注释与评分、双序列分析和 IDP 序列设计。",
-        logo: "assets/projects/emelia-logo.png",
-        stack: ["蛋白质 LLPS", "PTM", "IDP 设计", "macOS & Windows"],
-        updated: "2026-07-02",
-        url: "project-emelia.html"
+        "title": "Emelia",
+        "desc": "一个蛋白质序列 LLPS 相互作用分析平台，支持 PTM 注释与评分、双序列分析和 IDP 序列设计。",
+        "logo": "assets/projects/emelia-logo.png",
+        "stack": [
+          "蛋白质 LLPS",
+          "PTM",
+          "IDP 设计",
+          "macOS & Windows"
+        ],
+        "updated": "2026-07-02",
+        "url": "project-emelia.html"
       }
     ],
-
-    /* ---- cooking recipes data ---- */
-    "_recipes": []
+    "_recipes": [],
+    "nav.skip": "跳转到正文",
+    "nav.menu.open": "打开导航",
+    "nav.menu.close": "关闭导航",
+    "nav.label": "主导航",
+    "nav.theme.dark": "切换到深色模式",
+    "nav.theme.light": "切换到浅色模式",
+    "about.aside": "研究之外，我会给自己写些小工具，也喜欢下厨。这个网站放着我的论文、软件，以及慢慢整理的生活记录。",
+    "about.profile": "研究简介",
+    "about.now": "目前在做",
+    "about.note.title": "研究没有固定<br>结构的蛋白质。",
+    "about.note.desc": "分子模拟、相分离与蛋白质设计。",
+    "about.affiliation": "学校",
+    "about.university": "北京大学",
+    "about.advisor": "导师",
+    "about.advisor.name": "来鲁华教授",
+    "about.cv": "更多关于我的经历 →",
+    "home.software": "最近在做的软件",
+    "home.projects": "全部项目 →",
+    "home.release": "更新于 2026 年 10 月",
+    "home.markflow": "想要一个合自己写作习惯的 Markdown 编辑器，于是做了 MarkFlow。文档存在本地，公式、表格和图示也都能放进来。",
+    "home.download": "下载 Mac 版 ↓",
+    "home.release.notes": "看看第 2 版的变化 →",
+    "home.research": "最近的研究",
+    "home.publications": "全部论文 →",
+    "home.more": "网站其他内容",
+    "proj.markflow.install": "打开安装包，将 MarkFlow 拖入“应用程序”。此版本使用本地签名，尚未经过 Apple 公证；macOS 可能需要你在“隐私与安全性”中允许打开。",
+    "proj.markflow.changes": "第 2 版更新了什么",
+    "proj.markflow.change1": "多文档切换、文档大纲、命令搜索和专注模式。",
+    "proj.markflow.change2": "成品与源码编辑、可编辑公式、可调整的表格，以及 Mermaid 图示。",
+    "proj.markflow.change3": "PDF 与独立 HTML 导出，可选的自动保存和外部文件冲突检查。",
+    "proj.markflow.change4": "浅色、深色、跟随系统和纸张主题，中英文界面。",
+    "proj.checksum": "校验下载文件 · SHA-256"
   }
 };
-
-// expose for main.js
-window.I18N = I18N;

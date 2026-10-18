@@ -1,129 +1,47 @@
-# Junxi Mu — Personal Website
+# Junxi Mu — personal website
 
-Personal website for **Junxi Mu (穆俊羲)**, deployed on GitHub Pages. A single corner for academic work, side-project software, and home-cooked recipes.
+A static, bilingual personal website at https://decodermu.github.io/.
+Research, publications, software, and kitchen notes. HTML, CSS, and vanilla JavaScript; no build step or external font requests.
 
-- 🌐 **5 pages:** About (home) · Experience · Research · Software · Cooking
-- 🌐 Bilingual: English (default) / 中文 — toggle in the navbar, remembered across pages
-- 🌗 **Light/dark theme** — auto day/night (06:00–17:59 light, else dark), manual toggle, defaults to light. Preference saved in `localStorage` and applied before first paint (no flash).
-- 🎨 Tech / minimalist theme, consistent across all pages
-- ⚡ Pure static: HTML + CSS + vanilla JS, no build step, no frameworks
-- 📱 Responsive (desktop / tablet / mobile)
+## Pages
 
----
+- `index.html`: introduction, featured software, and recent research
+- `experience.html`: education, research experience, and tools
+- `research.html`: research interests and publications, ordered by year
+- `project.html`: software, sortable by update date or name
+- `project-markflow.html` and `project-emelia.html`: descriptions and downloads
+- `cooking.html`: kitchen notes; currently no published recipes
 
-## 📁 Project structure
+## Preview
 
-```
-junximu.github.io/
-├── index.html          # About — simplified landing page + portal to other pages
-├── experience.html     # Education + research timeline + technical skills
-├── research.html       # Citation stats + research interests + publications
-├── project.html        # Vibe-coded side projects (rendered from i18n.js)
-├── cooking.html        # Original recipes (rendered from i18n.js)
-├── style.css           # shared tech-style dark theme
-├── i18n.js             # EN / ZH dictionaries + publications + projects + recipes data
-├── main.js             # language switch, active nav, reveal, counters, page renderers
-├── assets/favicon.svg
-├── CNAME               # custom domain (optional — edit or delete)
-└── README.md
-```
+Run `python3 -m http.server 8000` in this directory and visit http://127.0.0.1:8000/.
 
-Every page shares the same `<header class="nav">` and `<footer>`, loads `i18n.js` then `main.js`, and sets `data-page="..."` on `<body>` so `main.js` knows which dynamic content to render.
+## Editing
 
-## 🚀 Deploy to GitHub Pages
+- `i18n.js` holds English and Chinese copy, plus `_pubs`, `_projects`, and `_recipes`.
+- HTML contains English fallbacks so the content remains readable without JavaScript. Keep these in sync when changing copy.
+- `style.css` defines the paper-and-ink palette, typography, and responsive layouts. The shared header and footer appear in each HTML file.
+- `main.js` handles language, navigation, themes, sorting, and content lists.
+- `theme-init.js` applies the theme before the first paint.
 
-### 1. Create the repository
-- Go to https://github.com/new
-- **Repository name MUST be** `<your-username>.github.io` (e.g. `junximu.github.io`). This exact name is what makes a *user* site live at `https://<your-username>.github.io/`.
+English is the default language. The language button saves the choice across pages; `#zh` or `#en` overrides it. Themes follow the system unless the visitor selects one. Preferences are optional: the site still works if browser storage is unavailable.
 
-### 2. Push the files
-```bash
-cd /Users/mujunxi/ZCodeProject/junximu.github.io
-git init
-git add .
-git commit -m "Initial multi-page website"
-git branch -M main
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/junximu.github.io.git
-git push -u origin main
-```
+## Downloads
 
-### 3. Enable GitHub Pages
-- Repo **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**
-- Wait ~1–2 min. Live at `https://<YOUR_GITHUB_USERNAME>.github.io/`
+Installers are hosted as GitHub Release assets in `decodermu/decodermu.github.io`, not committed to the Pages branch.
 
-### 4. (Optional) Custom domain
-The included `CNAME` contains `junximu.me`. To use it: buy the domain, point DNS (A record to GitHub Pages IPs, or CNAME `www` → `<user>.github.io`), edit `CNAME` to your domain, and set the same domain in **Settings → Pages → Custom domain**, then tick **Enforce HTTPS**. Not using a custom domain? Just **delete the `CNAME` file**.
+MarkFlow 2.0.0:
 
-## 🔧 Preview locally
+- App source: `../MarkFlow/outputs/markflow-v2/mac-arm64/MarkFlow.app`
+- App version verified from `Info.plist`; source build updated October 10, 2026.
+- DMG packaged October 18, 2026 with the existing app and an Applications shortcut.
+- macOS 13 or later, Apple Silicon. Ad-hoc signed; not Apple-notarized.
+- Release: `markflow-v2.0.0`
+- Asset: `MarkFlow-2.0.0-arm64.dmg` (145,520,134 bytes)
+- SHA-256: `17bdc1de7ae2243e2244ba3881390e0f60ee3cd4b23cbcd544529f3c22b30763`
 
-```bash
-cd /Users/mujunxi/ZCodeProject/junximu.github.io
-python3 -m http.server 8000
-# open http://127.0.0.1:8000/  (visit /experience.html, /research.html, /project.html, /cooking.html)
-```
+For a new version, upload and verify the asset first, then update the download URL, version, size, checksum, project date, and translated release notes. Preserve previous releases for existing links. Emelia remains at v1.0.5.
 
-## ✏️ Editing content
+## Publication
 
-All visible text lives in **`i18n.js`**, keyed under `en` and `zh` blocks. The HTML files only reference keys via `data-i18n="..."`.
-
-| Want to change… | Where |
-|---|---|
-| Page text / translations | `i18n.js` — `en` and `zh` blocks (keep both in sync) |
-| Email / Scholar link | each `*.html` (the `href`s in nav/hero/footer) |
-| Colors / theme | `style.css` → `:root` CSS variables |
-| **Add a publication** | `i18n.js` → add an entry to `_pubs` in **both** `en` and `zh` |
-| **Add a software project** | `i18n.js` → add an entry to `_projects` in **both** `en` and `zh` |
-| **Add a recipe** | `i18n.js` → add an entry to `_recipes` in **both** `en` and `zh` |
-
-### Example: add a software project
-In **both** the `en` and `zh` blocks of `i18n.js`, add to the `_projects` array:
-```js
-_projects: [
-  {
-    icon: "🧪",                 // emoji shown in the icon box
-    title: "My Cool Tool",
-    desc: "One-line description of what it does.",
-    stack: ["Python", "FastAPI"],  // shown as chips
-    url: "https://github.com/you/my-cool-tool"  // omit, or set "" for "Coming soon"
-  }
-],
-```
-
-### Example: add a recipe
-In **both** the `en` and `zh` blocks of `i18n.js`, add to the `_recipes` array:
-```js
-_recipes: [
-  {
-    emoji: "🍜",               // shown if no img
-    img: "",                   // optional image URL; leave "" to use emoji
-    title: "15-min Soy Noodles",
-    desc: "Pantry-friendly weeknight noodles.",
-    time: 15,                  // minutes (optional)
-    serves: 2,                 // servings (optional)
-    url: ""                    // link to full recipe, or "" for "Coming soon"
-  }
-],
-```
-
-When `_projects` / `_recipes` are empty, the page shows a friendly "coming soon" empty state automatically.
-
-## 🌍 Language behavior
-- Default landing language is **English** (set in `main.js` → `detectLang()`).
-- Click **中文** in the top bar to switch; the choice is saved in `localStorage` and applies site-wide.
-- Append `#zh` to any URL to force Chinese for that visit.
-
-## 🌗 Theme behavior (light/dark)
-The site ships with **both light and dark themes**; **light is the default**.
-
-- **Auto day/night:** with no manual preference set, the site picks by local time — **06:00–17:59 → light**, **18:00–05:59 → dark**. A 5-minute interval re-checks the rule, so it also switches if you keep a tab open across dusk/dawn.
-- **Manual toggle:** the sun/moon button in the navbar overrides the auto rule. Your choice is saved in `localStorage` (`junximu-theme`) and applied on every page.
-- **No flash:** an inline script in each page's `<head>` applies the theme *before* first paint, so there's never a dark→light flicker on load.
-- **Fallback:** if the browser blocks `localStorage`/`Date`, the site falls back to **light**.
-
-Where to tweak:
-- Colors → `style.css`: the `:root {…}` block is **light**, `:root[data-theme="dark"] {…}` is **dark**.
-- Day/night boundary (currently 06:00/18:00) → `isNight()` in `main.js` and the matching inline script in each `*.html` `<head>`.
-
----
-
-© Junxi Mu. Academic content sourced from CV (2025-05) and Google Scholar profile.
+GitHub Pages deploys from `main`, repository root. Push the reviewed site files to publish. Check the Pages deployment and the live download links after each release.
