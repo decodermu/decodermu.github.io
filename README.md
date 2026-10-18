@@ -1,13 +1,13 @@
 # Junxi Mu — personal website
 
 A static, bilingual personal website at https://decodermu.github.io/.
-Research, publications, software, and kitchen notes. HTML, CSS, and vanilla JavaScript; no build step or external font requests.
+Research, publications, software, and kitchen notes. HTML, CSS, and vanilla JavaScript; no build step. The original visual design is retained, with bilingual copy updates.
 
 ## Pages
 
-- `index.html`: introduction, featured software, and recent research
+- `index.html`: introduction and links to the other pages
 - `experience.html`: education, research experience, and tools
-- `research.html`: research interests and publications, ordered by year
+- `research.html`: citation metrics, research interests, and selected publications
 - `project.html`: software, sortable by update date or name
 - `project-markflow.html` and `project-emelia.html`: descriptions and downloads
 - `cooking.html`: kitchen notes; currently no published recipes
@@ -19,12 +19,14 @@ Run `python3 -m http.server 8000` in this directory and visit http://127.0.0.1:8
 ## Editing
 
 - `i18n.js` holds English and Chinese copy, plus `_pubs`, `_projects`, and `_recipes`.
-- HTML contains English fallbacks so the content remains readable without JavaScript. Keep these in sync when changing copy.
-- `style.css` defines the paper-and-ink palette, typography, and responsive layouts. The shared header and footer appear in each HTML file.
+- HTML contains English fallback copy. Keep it in sync when changing text in `i18n.js`.
+- `style.css` defines the original colors, typography, cards, animations, and responsive layouts. The shared header and footer appear in each HTML file.
 - `main.js` handles language, navigation, themes, sorting, and content lists.
-- `theme-init.js` applies the theme before the first paint.
+- An inline script in each page applies the theme before the first paint.
 
-English is the default language. The language button saves the choice across pages; `#zh` or `#en` overrides it. Themes follow the system unless the visitor selects one. Preferences are optional: the site still works if browser storage is unavailable.
+English is the default language. The language button saves the choice across pages; `#zh` or `#en` overrides it. Themes follow the original day/night schedule (light 06:00–17:59, dark otherwise), unless the visitor selects one. Preferences are optional: the site still works if browser storage is unavailable.
+
+Citation counts are displayed as **400+**, updated from Junxi’s information on October 18, 2026.
 
 ## Downloads
 
