@@ -18,13 +18,13 @@ Run `python3 -m http.server 8000` in this directory and visit http://127.0.0.1:8
 
 ## Editing
 
-- `i18n.js` holds English and Chinese copy, plus `_pubs`, `_projects`, and `_recipes`.
+- `i18n.js` holds English and Chinese copy, plus `_projects` and `_recipes`. Edit the shared `PUBLICATIONS` array for both languages' `_pubs`; verify each title against the DOI record before publishing. Sources and the latest audit are in `docs/link-audit.md`.
 - HTML contains English fallback copy. Keep it in sync when changing text in `i18n.js`.
 - `style.css` defines the original colors, typography, cards, animations, and responsive layouts. The shared header and footer appear in each HTML file.
 - `main.js` handles language, navigation, themes, sorting, and content lists.
 - An inline script in each page applies the theme before the first paint.
 
-English is the default language. The language button saves the choice across pages; `#zh` or `#en` overrides it. Themes follow the original day/night schedule (light 06:00–17:59, dark otherwise), unless the visitor selects one. Preferences are optional: the site still works if browser storage is unavailable.
+English is the default language. The language button saves the choice across pages; `#zh` or `#en` overrides it and stays in sync with the language button. Themes follow the original day/night schedule (light 06:00–17:59, dark otherwise), unless the visitor selects one. Preferences are optional: the site still works if browser storage is unavailable, with manual theme choices retained for the current page. Browsers without IntersectionObserver show content immediately.
 
 Citation counts are displayed as **400+**, updated from Junxi’s information on October 18, 2026.
 

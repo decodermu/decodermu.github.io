@@ -3,6 +3,67 @@
    Default: English. Stored in localStorage.
    ============================================================ */
 
+// Shared bibliography, verified against publisher/PubMed records.
+// See docs/link-audit.md for the source of each DOI.
+const PUBLICATIONS = [
+  {
+    n: "01",
+    authors: "<span class=\"me\">Mu J</span>, Li Z, Zhang B, et al.",
+    title: "Graphormer supervised de novo protein design method and function validation",
+    venue: "BIB · 2024",
+    url: "https://doi.org/10.1093/bib/bbae135"
+  },
+  {
+    n: "02",
+    authors: "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
+    title: "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
+    venue: "JCTC · 2023",
+    url: "https://doi.org/10.1021/acs.jctc.3c00297"
+  },
+  {
+    n: "03",
+    authors: "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, et al.",
+    title: "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
+    venue: "CSBJ · 2022",
+    url: "https://doi.org/10.1016/j.csbj.2021.12.033"
+  },
+  {
+    n: "04",
+    authors: "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
+    title: "Balanced solvent model for intrinsically disordered and ordered proteins",
+    venue: "JCIM · 2021",
+    url: "https://doi.org/10.1021/acs.jcim.1c00407"
+  },
+  {
+    n: "05",
+    authors: "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, et al.",
+    title: "Base-specific RNA force field improving the dynamics conformation of nucleotide",
+    venue: "IJBM · 2022",
+    url: "https://doi.org/10.1016/j.ijbiomac.2022.09.183"
+  },
+  {
+    n: "06",
+    authors: "<span class=\"me\">Mu J</span>, Liu H, Zhang J, et al.",
+    title: "Recent force field strategies for intrinsically disordered proteins",
+    venue: "JCIM · 2021",
+    url: "https://doi.org/10.1021/acs.jcim.0c01175"
+  },
+  {
+    n: "07",
+    authors: "<span class=\"me\">Mu J</span>, Lai L.",
+    title: "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
+    venue: "JCTC · 2026",
+    url: "https://doi.org/10.1021/acs.jctc.6c00469"
+  },
+  {
+    n: "08",
+    authors: "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, et al.",
+    title: "Protein IDR linkers regulate overall protein conformation and phase separation",
+    venue: "CRPS · 2025",
+    url: "https://doi.org/10.1016/j.xcrp.2025.102964"
+  }
+];
+
 const I18N = {
   en: {
     /* ---- nav ---- */
@@ -143,64 +204,7 @@ const I18N = {
     "footer.top": "Back to top ↑",
 
     /* ---- publications data ---- */
-    "_pubs": [
-      {
-        n: "01",
-        authors: "<span class=\"me\">Mu J</span>, Li Z, Zhang B, et al.",
-        title: "Graphormer supervised de novo protein design method and function validation",
-        venue: "BIB · 2024",
-        url: "https://doi.org/10.1093/bib/bbae135"
-      },
-      {
-        n: "02",
-        authors: "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
-        title: "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
-        venue: "JCTC · 2023",
-        url: "https://doi.org/10.1021/acs.jctc.3c00498"
-      },
-      {
-        n: "03",
-        authors: "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, et al.",
-        title: "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
-        venue: "CSBJ · 2022",
-        url: "https://doi.org/10.1016/j.csbj.2021.12.005"
-      },
-      {
-        n: "04",
-        authors: "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
-        title: "Balanced solvent model for intrinsically disordered and ordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.1c00929"
-      },
-      {
-        n: "05",
-        authors: "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, et al.",
-        title: "Base-specific RNA force field improving the dynamics conformation of nucleotide",
-        venue: "IJBM · 2022",
-        url: "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
-      },
-      {
-        n: "06",
-        authors: "<span class=\"me\">Mu J</span>, Liu H, Zhang J, et al.",
-        title: "Recent force field strategies for intrinsically disordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.0c01198"
-      },
-      {
-        n: "07",
-        authors: "<span class=\"me\">Mu J</span>, Lai L.",
-        title: "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
-        venue: "JCTC · 2026",
-        url: "https://doi.org/10.1021/acs.jctc.6c00469"
-      },
-      {
-        n: "08",
-        authors: "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, et al.",
-        title: "Protein IDR linkers regulate overall protein conformation and phase separation",
-        venue: "CRPS · 2025",
-        url: "https://doi.org/10.1016/j.xcrp.2025.102964"
-      }
-    ],
+    "_pubs": PUBLICATIONS,
 
     /* ---- software projects data ---- */
     "_projects": [
@@ -365,64 +369,10 @@ const I18N = {
     "footer.top": "回到顶部 ↑",
 
     /* ---- publications data ---- */
-    "_pubs": [
-      {
-        n: "01",
-        authors: "<span class=\"me\">Mu J</span>, Li Z, Zhang B, 等.",
-        title: "Graphormer supervised de novo protein design method and function validation",
-        venue: "BIB · 2024",
-        url: "https://doi.org/10.1093/bib/bbae135"
-      },
-      {
-        n: "02",
-        authors: "Pan Z#, <span class=\"me\">Mu J#</span>, Chen HF.",
-        title: "Balanced three-point water model OPC3-B for intrinsically disordered and ordered proteins",
-        venue: "JCTC · 2023",
-        url: "https://doi.org/10.1021/acs.jctc.3c00498"
-      },
-      {
-        n: "03",
-        authors: "<span class=\"me\">Mu J</span>, Zhou J, Gong Q, 等.",
-        title: "An allosteric regulation mechanism of Arabidopsis Serine/Threonine kinase 1 (SIK1) through phosphorylation",
-        venue: "CSBJ · 2022",
-        url: "https://doi.org/10.1016/j.csbj.2021.12.005"
-      },
-      {
-        n: "04",
-        authors: "<span class=\"me\">Mu J</span>, Pan Z, Chen HF.",
-        title: "Balanced solvent model for intrinsically disordered and ordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.1c00929"
-      },
-      {
-        n: "05",
-        authors: "Li Z#, <span class=\"me\">Mu J#</span>, Chen J, 等.",
-        title: "Base-specific RNA force field improving the dynamics conformation of nucleotide",
-        venue: "IJBM · 2022",
-        url: "https://doi.org/10.1016/j.ijbiomac.2022.08.106"
-      },
-      {
-        n: "06",
-        authors: "<span class=\"me\">Mu J</span>, Liu H, Zhang J, 等.",
-        title: "Recent force field strategies for intrinsically disordered proteins",
-        venue: "JCIM · 2021",
-        url: "https://doi.org/10.1021/acs.jcim.0c01198"
-      },
-      {
-        n: "07",
-        authors: "<span class=\"me\">Mu J</span>, Lai L.",
-        title: "PSFF-PTM: A Coarse-Grained Force-Field Parameter Patch for Modeling Post-Translational Modification Effects on Biomolecular Condensates",
-        venue: "JCTC · 2026",
-        url: "https://doi.org/10.1021/acs.jctc.6c00469"
-      },
-      {
-        n: "08",
-        authors: "Yang Y, <span class=\"me\">Mu J</span>, Wang Y, 等.",
-        title: "Protein IDR linkers regulate overall protein conformation and phase separation",
-        venue: "CRPS · 2025",
-        url: "https://doi.org/10.1016/j.xcrp.2025.102964"
-      }
-    ],
+    "_pubs": PUBLICATIONS.map((publication) => ({
+      ...publication,
+      authors: publication.authors.replace("et al.", "等.")
+    })),
 
     /* ---- software projects data ---- */
     "_projects": [

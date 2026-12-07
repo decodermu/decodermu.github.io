@@ -160,8 +160,18 @@
   if (langBtn) {
     langBtn.addEventListener("click", () => {
       applyLang(currentLang === "en" ? "zh" : "en");
+      // Keep an explicit language URL in sync so a reload retains the choice.
+      if (location.hash === "#en" || location.hash === "#zh") {
+        history.replaceState(history.state, "", location.pathname + location.search + "#" + currentLang);
+      }
     });
   }
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#en" || location.hash === "#zh") {
+      applyLang(location.hash.slice(1));
+    }
+  });
 
   const projectSort = document.getElementById("projectSort");
   if (projectSort) {
@@ -205,22 +215,27 @@
   }
 
   /* ---------- Reveal on scroll ---------- */
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          io.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const supportsObserver = typeof IntersectionObserver === "function";
+  if (supportsObserver) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+  }
 
   /* ---------- Stat counter ---------- */
   const counters = document.querySelectorAll(".stat-num[data-count]");
-  if (counters.length) {
+  if (counters.length && supportsObserver) {
     const cIo = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -253,6 +268,8 @@
      here we wire the toggle button and re-evaluate the auto rule over time. */
   const THEME_KEY = "junximu-theme";
   const root = document.documentElement;
+  // Retain the manual choice for this page even when localStorage is blocked.
+  let manualTheme = readPreference(THEME_KEY);
 
   function isNight() {
     // 18:00–05:59 = night(dark). Anything readable from Date is fine; on failure -> light.
@@ -265,8 +282,7 @@
   }
   function autoTheme() { return isNight() ? "dark" : "light"; }
   function effectiveTheme() {
-    const saved = readPreference(THEME_KEY);
-    if (saved === "dark" || saved === "light") return saved;
+    if (manualTheme === "dark" || manualTheme === "light") return manualTheme;
     return autoTheme();
   }
   function applyTheme(theme) {
@@ -282,6 +298,7 @@
     themeBtn.addEventListener("click", () => {
       const cur = effectiveTheme();
       const next = cur === "dark" ? "light" : "dark";
+      manualTheme = next;
       savePreference(THEME_KEY, next);
       applyTheme(next);
     });
@@ -289,7 +306,7 @@
 
   // re-check the auto rule every few minutes (covers sitting on the page across dusk/dawn)
   setInterval(() => {
-    if (readPreference(THEME_KEY)) return; // user picked manually -> respect it
+    if (manualTheme === "dark" || manualTheme === "light") return;
     applyTheme(autoTheme());
   }, 5 * 60 * 1000);
 
